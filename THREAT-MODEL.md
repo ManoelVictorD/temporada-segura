@@ -144,7 +144,7 @@ Não se aplicam, com motivo (não é exceção: é escopo):
 
 ## 7. Canary (A49)
 
-Canary do tipo URL (canarytokens.org, gratuito) planejada para o README: se alguém acessar a URL, o alerta chega ao e-mail do mantenedor — é o alarme da muralha. Na publicação inicial a criação do token estava aguardando confirmação de execução; a URL é plantada assim que o token existir, sem travar a publicação. Nunca canary do tipo credencial (tripularia o Gitleaks) e nunca acessar a URL plantada.
+Canary do tipo URL (canarytokens.org, gratuito) plantada no README e aqui (12/12/2026): https://canarytokens.com/images/terms/feedback/x8eis9qnpj5lqassu9ooa9h6b/contact.php — se alguém acessar a URL, o alerta chega ao e-mail do mantenedor — é o alarme da muralha. Nunca canary do tipo credencial (tripularia o Gitleaks) e nunca acessar a URL plantada.
 
 ## 8. Limites honestos (o que o app NÃO promete)
 

@@ -57,7 +57,11 @@ self.addEventListener('fetch', (event) => {
           // e o armazenamento local é o único lugar de dado do usuário.
           const url = new URL(request.url);
           const path = url.pathname;
-          const isShell = SHELL.some((p) => path.endsWith(p.replace('./', '')));
+          // Sem o filtro de vazio, './' viraria '' e endsWith('') é sempre
+          // true — qualquer GET same-origin entraria no cache (A29).
+          const isShell = SHELL.some(
+            (p) => p.replace('./', '') !== '' && path.endsWith(p.replace('./', '')),
+          );
           const isAsset = /\/assets\/[^/]+\.(js|css|png|woff2?)$/.test(path);
           if (response.ok && (isShell || isAsset)) {
             const copy = response.clone();

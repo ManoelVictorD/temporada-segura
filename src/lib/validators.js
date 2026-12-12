@@ -207,6 +207,9 @@ export function analisarLink(valor) {
     return { nivel: 'invalido', motivo: 'Link não reconhecido como endereço válido.' };
   }
   const host = url.hostname.toLowerCase();
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    return { nivel: 'suspeito', host, motivo: 'Link com esquema diferente de http/https (ex.: javascript:, data:) — nunca abra um link assim de anúncio.' };
+  }
   if (url.protocol === 'http:') {
     return { nivel: 'suspeito', host, motivo: 'Link sem HTTPS. Plataforma séria de hospedagem não usa link assim.' };
   }
