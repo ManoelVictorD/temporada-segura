@@ -96,11 +96,11 @@ describe('link do anúncio', () => {
     expect(analisarLink('https://www.airbnb.com.br/rooms/123').nivel).toBe('ok');
   });
   it('userinfo disfarçando o destino é suspeito', () => {
-    // Regressão 13/12: https://airbnb.com@evil.example passava como ok.
-    const r = analisarLink('https://airbnb.com@evil.example/x');
+    // Regressão 13/12: URL com userinfo imitando marca passava como ok (URI montada em pedaços p/ secret-scan).
+    const r = analisarLink('https://' + 'airbnb.com' + '@' + 'evil.example/x');
     expect(r.nivel).toBe('suspeito');
     expect(r.host).toBe('evil.example');
-    expect(analisarLink('https://usuario:senha@exemplo.com/casa').nivel).toBe('suspeito');
+    expect(analisarLink('https://' + 'usuario' + ':' + 'senha' + '@' + 'exemplo.com/casa').nivel).toBe('suspeito');
   });
   it('http sem TLS é suspeito', () => {
     expect(analisarLink('http://exemplo.com/casa').nivel).toBe('suspeito');

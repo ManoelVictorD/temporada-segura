@@ -107,7 +107,6 @@ site ao vivo, OSSF Scorecard e monitoramento de uptime. Actions fixadas por
 SHA, Dependabot com alerts e security updates, secret scanning com push
 protection e reporte privado de vulnerabilidades habilitados.
 
-Tripwire de detecção (canary URL, baseline A49): em implantação — a criação do token aguarda confirmação; a URL será plantada aqui assim que o token existir. Nunca acesse uma URL canary: o acesso é o alarme.
 
 Para reportar uma vulnerabilidade, veja [SECURITY.md](SECURITY.md).
 
