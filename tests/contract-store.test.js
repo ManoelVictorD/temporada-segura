@@ -84,6 +84,16 @@ describe('armazenamento local', () => {
     expect(resultado.verificacoes[0].anuncio.titulo).toBe('Chalé');
   });
 
+  it('importação deduplica IDs repetidos (fica a primeira)', () => {
+    const v = novaVerificacao({ titulo: 'Primeira' });
+    const duplicada = { ...v, anuncio: { ...v.anuncio, titulo: 'Segunda' } };
+    const texto = JSON.stringify({ app: 'temporada-segura', versao: 1, verificacoes: [v, duplicada] });
+    const resultado = importarJSON(texto);
+    expect(resultado.ok).toBe(true);
+    expect(resultado.verificacoes).toHaveLength(1);
+    expect(resultado.verificacoes[0].anuncio.titulo).toBe('Primeira');
+  });
+
   it('importação recusa arquivo de outro app e JSON inválido', () => {
     expect(importarJSON('{"app":"outro","verificacoes":[]}').ok).toBe(false);
     expect(importarJSON('não é json').ok).toBe(false);

@@ -11,6 +11,7 @@ import { EXEMPLOS } from './lib/exemplos.js';
 import { gerarRelatorio, sinaisAutomaticos } from './lib/report.js';
 import {
   carregar, salvar, novaVerificacao, normalizarVerificacao, exportarJSON, importarJSON,
+  MAX_IMPORTACAO_BYTES,
 } from './lib/store.js';
 import { formatarBRL, parseValor } from './lib/validators.js';
 
@@ -399,6 +400,11 @@ function telaHistorico() {
   arquivo.addEventListener('change', async () => {
     const file = arquivo.files?.[0];
     if (!file) return;
+    // Teto ANTES de ler: arquivo gigante nunca entra na memória da aba.
+    if (file.size > MAX_IMPORTACAO_BYTES) {
+      toast('Arquivo grande demais ou inválido.');
+      return;
+    }
     const resultado = importarJSON(await file.text());
     if (!resultado.ok) {
       toast(resultado.motivo);

@@ -12,6 +12,7 @@ import { textoSeguro } from './validators.js';
 
 export const CHAVE = 'temporada-segura:v1';
 export const MAX_VERIFICACOES = 200;
+export const MAX_IMPORTACAO_BYTES = 2_000_000;
 
 const CAMPOS_ANUNCIO = [
   'titulo', 'link', 'cidade', 'precoAnunciado', 'precoReferencia',
@@ -44,6 +45,17 @@ export function normalizarVerificacao(bruto) {
   };
 }
 
+// IDs únicos: duplicado (importação adulterada, dado antigo) fica só
+// com a primeira ocorrência — apagar/rotar por id nunca fica ambíguo.
+function semIdsDuplicados(verificacoes) {
+  const vistos = new Set();
+  return verificacoes.filter((v) => {
+    if (vistos.has(v.id)) return false;
+    vistos.add(v.id);
+    return true;
+  });
+}
+
 export function novaVerificacao(anuncio = {}) {
   const agora = Date.now();
   const id = `v-${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -65,7 +77,7 @@ export function carregar(storage = armazenamentoPadrao()) {
     if (!bruto) return [];
     const dados = JSON.parse(bruto);
     if (!Array.isArray(dados)) return [];
-    return dados.map(normalizarVerificacao).filter(Boolean).slice(0, MAX_VERIFICACOES);
+    return semIdsDuplicados(dados.map(normalizarVerificacao).filter(Boolean)).slice(0, MAX_VERIFICACOES);
   } catch {
     return [];
   }
@@ -74,10 +86,9 @@ export function carregar(storage = armazenamentoPadrao()) {
 export function salvar(verificacoes, storage = armazenamentoPadrao()) {
   if (!storage) return { ok: false, motivo: 'Armazenamento local indisponível neste navegador.' };
   try {
-    const limpas = (Array.isArray(verificacoes) ? verificacoes : [])
+    const limpas = semIdsDuplicados((Array.isArray(verificacoes) ? verificacoes : [])
       .map(normalizarVerificacao)
-      .filter(Boolean)
-      .slice(0, MAX_VERIFICACOES);
+      .filter(Boolean)).slice(0, MAX_VERIFICACOES);
     storage.setItem(CHAVE, JSON.stringify(limpas));
     return { ok: true, total: limpas.length };
   } catch {
@@ -86,16 +97,16 @@ export function salvar(verificacoes, storage = armazenamentoPadrao()) {
 }
 
 export function exportarJSON(verificacoes) {
-  const limpas = (Array.isArray(verificacoes) ? verificacoes : [])
+  const limpas = semIdsDuplicados((Array.isArray(verificacoes) ? verificacoes : [])
     .map(normalizarVerificacao)
-    .filter(Boolean);
+    .filter(Boolean));
   return JSON.stringify({ app: 'temporada-segura', versao: 1, verificacoes: limpas }, null, 2);
 }
 
 // Importação é entrada não confiável: teto de tamanho, JSON estrito,
 // normalização item a item. Arquivo de outro app é recusado.
 export function importarJSON(texto) {
-  if (typeof texto !== 'string' || texto.length > 2_000_000) {
+  if (typeof texto !== 'string' || texto.length > MAX_IMPORTACAO_BYTES) {
     return { ok: false, motivo: 'Arquivo grande demais ou inválido.' };
   }
   let dados;
@@ -107,9 +118,8 @@ export function importarJSON(texto) {
   if (!dados || dados.app !== 'temporada-segura' || !Array.isArray(dados.verificacoes)) {
     return { ok: false, motivo: 'Este arquivo não é uma exportação do Temporada Segura.' };
   }
-  const verificacoes = dados.verificacoes
+  const verificacoes = semIdsDuplicados(dados.verificacoes
     .map(normalizarVerificacao)
-    .filter(Boolean)
-    .slice(0, MAX_VERIFICACOES);
+    .filter(Boolean)).slice(0, MAX_VERIFICACOES);
   return { ok: true, verificacoes };
 }

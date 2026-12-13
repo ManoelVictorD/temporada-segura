@@ -50,6 +50,12 @@ describe('comparar nomes (recebedor × anunciante)', () => {
   it('parcial pede prova de vínculo', () => {
     expect(compararNomes('Família Prado', 'Ana Prado').nivel).toBe('parcial');
   });
+  it('nome repetido não infla a similaridade', () => {
+    // Regressão 13/12: "Joao Joao" x "Joao" dava "identico".
+    expect(compararNomes('Joao Joao', 'Joao').nivel).not.toBe('identico');
+    expect(compararNomes('Joao Silva Silva', 'Joao Silva').nivel).not.toBe('identico');
+    expect(compararNomes('Joao Joao', 'Joao Joao').nivel).toBe('identico');
+  });
   it('sem dados não inventa veredito', () => {
     expect(compararNomes('', 'Ana').nivel).toBe('sem-dados');
   });
@@ -88,6 +94,13 @@ describe('link do anúncio', () => {
   it('domínio imitando marca é suspeito', () => {
     expect(analisarLink('https://airbnb-reservas-br.com/casa').nivel).toBe('suspeito');
     expect(analisarLink('https://www.airbnb.com.br/rooms/123').nivel).toBe('ok');
+  });
+  it('userinfo disfarçando o destino é suspeito', () => {
+    // Regressão 13/12: https://airbnb.com@evil.example passava como ok.
+    const r = analisarLink('https://airbnb.com@evil.example/x');
+    expect(r.nivel).toBe('suspeito');
+    expect(r.host).toBe('evil.example');
+    expect(analisarLink('https://usuario:senha@exemplo.com/casa').nivel).toBe('suspeito');
   });
   it('http sem TLS é suspeito', () => {
     expect(analisarLink('http://exemplo.com/casa').nivel).toBe('suspeito');

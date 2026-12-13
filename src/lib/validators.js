@@ -124,8 +124,15 @@ export function compararNomes(anunciante, recebedor) {
   if (a.length === 0 || b.length === 0) {
     return { nivel: 'sem-dados', similaridade: 0, motivo: 'Informe o nome do anunciante e o nome do recebedor que o banco mostra.' };
   }
-  const conjuntoB = new Set(b);
-  const comuns = a.filter((p) => conjuntoB.has(p)).length;
+  // Multiconjunto: nome repetido só conta até o número de vezes que
+  // aparece no outro nome — "Joao Joao" x "Joao" não vira "idêntico".
+  const contagemB = new Map();
+  for (const parte of b) contagemB.set(parte, (contagemB.get(parte) ?? 0) + 1);
+  let comuns = 0;
+  for (const parte of a) {
+    const restante = contagemB.get(parte) ?? 0;
+    if (restante > 0) { comuns += 1; contagemB.set(parte, restante - 1); }
+  }
   const similaridade = comuns / Math.max(a.length, b.length);
   if (similaridade >= 0.99) return { nivel: 'identico', similaridade, motivo: 'Recebedor e anunciante são a mesma pessoa.' };
   if (similaridade >= 0.5) return { nivel: 'parcial', similaridade, motivo: 'Nomes parecidos, mas não idênticos. Peça documento que comprove que é a mesma pessoa (nome de casado, empresa do locador etc.).' };
@@ -209,6 +216,11 @@ export function analisarLink(valor) {
   const host = url.hostname.toLowerCase();
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
     return { nivel: 'suspeito', host, motivo: 'Link com esquema diferente de http/https (ex.: javascript:, data:) — nunca abra um link assim de anúncio.' };
+  }
+  if (url.username || url.password) {
+    // Disfarce clássico: "https://airbnb.com@evil.example" parece a
+    // marca, mas o destino real é o host depois do @.
+    return { nivel: 'suspeito', host, motivo: `O link esconde o destino atrás de um "@": o site real é "${host}", não o nome antes do @. Nunca pague por um link assim.` };
   }
   if (url.protocol === 'http:') {
     return { nivel: 'suspeito', host, motivo: 'Link sem HTTPS. Plataforma séria de hospedagem não usa link assim.' };
