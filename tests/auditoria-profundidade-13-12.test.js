@@ -81,6 +81,29 @@ describe('preço, valor e período nos limiares exatos', () => {
     expect(analisarPeriodo('2026-03-10', '2026-03-10').valido).toBe(false);
     expect(analisarPeriodo(null, undefined)).toMatchObject({ valido: false, noites: null });
   });
+
+  // Regressão (auditoria de profundidade 13/12): Date.parse rolava
+  // 2026-02-30 para março e o período inexistente era aceito.
+  it('período: data inexistente é recusada, bissexto real vale', () => {
+    expect(analisarPeriodo('2026-02-30', '2026-03-05')).toMatchObject({ valido: false, noites: null });
+    expect(analisarPeriodo('2026-02-27', '2026-02-30').valido).toBe(false);
+    expect(analisarPeriodo('2026-04-31', '2026-05-02').valido).toBe(false); // abril tem 30 dias
+    expect(analisarPeriodo('2026-13-01', '2026-13-05').valido).toBe(false);
+    expect(analisarPeriodo('2027-02-29', '2027-03-02').valido).toBe(false); // 2027 não é bissexto
+    expect(analisarPeriodo('2028-02-29', '2028-03-02')).toMatchObject({ valido: true, noites: 2 });
+  });
+
+  // Regressão (auditoria de profundidade 13/12): Number() aceitava
+  // hexadecimal/binário/octal/expoente como preço.
+  it('parseValor: hexadecimal e formato não-monetário são recusados', () => {
+    expect(parseValor('0x10')).toBeNull();
+    expect(parseValor('0XFF')).toBeNull();
+    expect(parseValor('0b101')).toBeNull();
+    expect(parseValor('0o17')).toBeNull();
+    expect(parseValor('1e3')).toBeNull();
+    expect(parseValor('+5')).toBeNull();
+    expect(parseValor('R$ 1.234,56')).toBe(1234.56); // monetário continua valendo
+  });
 });
 
 describe('link, nomes, CRECI, telefone e documento — bordas', () => {

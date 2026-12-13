@@ -167,7 +167,10 @@ export function parseValor(valor) {
   if (typeof valor === 'number') return Number.isFinite(valor) && valor >= 0 ? valor : null;
   if (typeof valor !== 'string') return null;
   const limpo = valor.replace(/[R$\s]/g, '');
-  if (!limpo) return null;
+  // Só formato monetário: dígitos com separadores de milhar/decimal.
+  // Sem isto, Number() aceita hexadecimal ("0x10" → 16), binário,
+  // octal e expoente ("1e3" → 1000) como se fossem preço.
+  if (!/^(?:\d+(?:[.,]\d+)*|[.,]\d+)$/.test(limpo)) return null;
   // pt-BR: 1.234,56 → 1234.56 ; também aceita 1234.56
   // "7.500" sem vírgula é milhar pt-BR, não decimal; "1234.56" é decimal.
   const normalizado = limpo.includes(',')
@@ -242,9 +245,24 @@ export function analisarLink(valor) {
 
 // ---------- Período ----------
 
+// Data ISO real: Date.parse rola data inexistente para o mês seguinte
+// ("2026-02-30" vira 2 de março), então os componentes têm que conferir
+// com a data construída — 30 de fevereiro não é período válido.
+function parseDataReal(valor) {
+  const texto = textoSeguro(valor, 32).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return NaN;
+  const [ano, mes, dia] = texto.split('-').map(Number);
+  const data = new Date(Date.UTC(ano, mes - 1, dia, 12));
+  data.setUTCFullYear(ano); // anos 0–99 não viram 19xx
+  const confere = data.getUTCFullYear() === ano
+    && data.getUTCMonth() === mes - 1
+    && data.getUTCDate() === dia;
+  return confere ? data.getTime() : NaN;
+}
+
 export function analisarPeriodo(entrada, saida) {
-  const ini = Date.parse(`${textoSeguro(entrada, 10)}T12:00:00Z`);
-  const fim = Date.parse(`${textoSeguro(saida, 10)}T12:00:00Z`);
+  const ini = parseDataReal(entrada);
+  const fim = parseDataReal(saida);
   if (!Number.isFinite(ini) || !Number.isFinite(fim)) {
     return { valido: false, noites: null, altaTemporada: false, motivo: 'Informe as datas de entrada e saída.' };
   }
