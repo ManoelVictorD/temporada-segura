@@ -10,7 +10,7 @@ import { CAMPOS_CONTRATO, gerarContrato, validarContrato } from './lib/contract.
 import { EXEMPLOS } from './lib/exemplos.js';
 import { gerarRelatorio, sinaisAutomaticos } from './lib/report.js';
 import {
-  carregar, salvar, novaVerificacao, normalizarVerificacao, exportarJSON, importarJSON,
+  carregar, salvar, novaVerificacao, normalizarVerificacao, exportarJSON, importarJSON, apagarTudo,
   MAX_IMPORTACAO_BYTES,
 } from './lib/store.js';
 import { formatarBRL, parseValor } from './lib/validators.js';
@@ -426,6 +426,19 @@ function telaHistorico() {
       h('button', {
         class: 'botao secundario', type: 'button', text: 'Exportar (JSON)',
         onclick: () => baixar('temporada-segura-verificacoes.json', exportarJSON(verificacoes), 'application/json'),
+      }),
+      h('button', {
+        class: 'botao perigo', type: 'button', text: 'Apagar tudo',
+        onclick: () => {
+          if (!window.confirm('Apagar TODAS as verificações deste aparelho? Telefone, chave Pix e recebedor somem junto. Não há como desfazer.')) return;
+          if (!apagarTudo()) {
+            toast('Não foi possível apagar: o armazenamento não confirmou a exclusão.');
+            return;
+          }
+          verificacoes = [];
+          telaHistorico();
+          toast('Todas as verificações foram apagadas deste aparelho.');
+        },
       }),
     ),
     h('div', { class: 'painel nao-imprimir' },

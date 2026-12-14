@@ -121,3 +121,6 @@ Para reportar uma vulnerabilidade, veja [SECURITY.md](SECURITY.md).
 [MIT](LICENSE) © 2026 Manoel Victor Duarte
 
 - **Canary token (A49):** tripwire de detecção — https://canarytokens.com/images/terms/feedback/x8eis9qnpj5lqassu9ooa9h6b/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

@@ -58,7 +58,9 @@ function semIdsDuplicados(verificacoes) {
 
 export function novaVerificacao(anuncio = {}) {
   const agora = Date.now();
-  const id = `v-${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const id = globalThis.crypto?.randomUUID
+    ? globalThis.crypto.randomUUID()
+    : `v-${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   return normalizarVerificacao({ id, criadoEm: agora, atualizadoEm: agora, anuncio, respostas: {}, contrato: {} });
 }
 
@@ -122,4 +124,17 @@ export function importarJSON(texto) {
     .map(normalizarVerificacao)
     .filter(Boolean)).slice(0, MAX_VERIFICACOES);
   return { ok: true, verificacoes };
+}
+
+// Apagar TUDO (LGPD): remove a chave inteira e confere relendo — true só
+// se o armazenamento confirmou vazio. Falha devolve false, nunca confirma
+// eliminação que não houve.
+export function apagarTudo(storage = armazenamentoPadrao()) {
+  if (!storage) return false;
+  try {
+    storage.removeItem(CHAVE);
+    return storage.getItem(CHAVE) === null;
+  } catch {
+    return false;
+  }
 }
