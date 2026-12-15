@@ -10,7 +10,7 @@ import { CAMPOS_CONTRATO, gerarContrato, validarContrato } from './lib/contract.
 import { EXEMPLOS } from './lib/exemplos.js';
 import { gerarRelatorio, sinaisAutomaticos } from './lib/report.js';
 import {
-  carregar, salvar, novaVerificacao, normalizarVerificacao, exportarJSON, importarJSON, apagarTudo,
+  MAX_VERIFICACOES, carregar, salvar, novaVerificacao, normalizarVerificacao, exportarJSON, importarJSON, apagarTudo,
   MAX_IMPORTACAO_BYTES,
 } from './lib/store.js';
 import { formatarBRL, parseValor } from './lib/validators.js';
@@ -412,10 +412,23 @@ function telaHistorico() {
     }
     const existentes = new Set(verificacoes.map((v) => v.id));
     const novas = resultado.verificacoes.filter((v) => !existentes.has(v.id));
-    verificacoes = [...novas, ...verificacoes];
-    persistir();
+    const total = verificacoes.length + novas.length;
+    if (total > MAX_VERIFICACOES) {
+      const descartadas = total - MAX_VERIFICACOES;
+      const confirma = window.confirm(
+        `Importar agora passa do limite de ${MAX_VERIFICACOES} verificações e descartaria ${descartadas} verificação(ões) mais antiga(s). Continuar mesmo assim?`,
+      );
+      if (!confirma) {
+        toast('Importação cancelada: nada foi descartado.');
+        return;
+      }
+    }
+    verificacoes = [...novas, ...verificacoes].slice(0, MAX_VERIFICACOES);
+    const gravou = persistir();
     telaHistorico();
-    toast(`${novas.length} verificação(ões) importada(s).`);
+    if (gravou) {
+      toast(`${novas.length} verificação(ões) importada(s); ${verificacoes.length} gravada(s) neste aparelho.`);
+    }
   });
 
   app.replaceChildren(
