@@ -48,7 +48,11 @@ jobs:
         run: npm run lint
 
       - name: Testes (Vitest)
-        run: npm test
+        run: npm run test:coverage
+      - name: Mutacao dirigida + orcamento de performance (onda 6)
+        run: |
+          npm run mutation
+          npm run perf-budget
 
       - name: Build (Vite)
         run: npm run build
