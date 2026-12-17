@@ -544,3 +544,4 @@ if ('serviceWorker' in navigator) {
 // Sanidade do estado carregado (dado local adulterado não derruba o app).
 verificacoes = verificacoes.map(normalizarVerificacao).filter(Boolean);
 navegar();
+document.getElementById('estado-carregando')?.remove();

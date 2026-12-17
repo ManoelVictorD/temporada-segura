@@ -2,6 +2,7 @@
   "ids": [
     "selo-rede",
     "app",
+    "estado-carregando",
     "toast"
   ],
   "titulos": [],

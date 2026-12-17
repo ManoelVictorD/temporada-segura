@@ -11,6 +11,7 @@ import {
   analisarCreci, analisarPeriodo, telefoneValido,
 } from './validators.js';
 
+/** @param {any} [anuncioBruto] dados digitados, validados em tempo de execução */
 export function sinaisAutomaticos(anuncioBruto = {}) {
   const anuncio = anuncioBruto && typeof anuncioBruto === 'object' ? anuncioBruto : {};
   const sinais = [];
@@ -53,6 +54,7 @@ export function sinaisAutomaticos(anuncioBruto = {}) {
 
 const ROTULO_STATUS = { ok: 'CONFIRMADO', alerta: 'ALERTA', pendente: 'NÃO VERIFICADO', na: 'NÃO SE APLICA' };
 
+/** @param {any} verificacao verificação salva, validada em tempo de execução */
 export function gerarRelatorio(verificacao) {
   const anuncio = verificacao?.anuncio ?? {};
   const respostas = verificacao?.respostas ?? {};
