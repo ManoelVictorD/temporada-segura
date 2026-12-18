@@ -18,6 +18,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # Permissões mínimas no nível do workflow: as escritas vivem nos jobs
 # que precisam delas (zizmor: excessive-permissions quando ficam no topo).
@@ -42,7 +45,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint (node --check)
         run: npm run lint
@@ -73,7 +76,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Fuzzing das funções puras (2000 iterações, seed fixo)
         run: npm run fuzz
 
@@ -91,7 +94,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Auditoria de dependências (npm audit)
         run: npm audit --audit-level=high
       - name: Checar lockfile contra versões comprometidas (A36)
@@ -233,7 +236,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Gerar SBOM (CycloneDX)
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
@@ -299,7 +302,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       # Socket Firewall (grátis, sem conta, para repos públicos — A47):
-      # intercepta o `npm ci` e bloqueia pacote malicioso ou suspeito
+      # intercepta o `npm ci --ignore-scripts` e bloqueia pacote malicioso ou suspeito
       # antes de entrar. O `sfw` prefixa o comando explicitamente.
       - name: Socket Firewall (free)
         uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
@@ -307,7 +310,7 @@ jobs:
           mode: firewall-free
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Instalar dependências sob o firewall
-        run: sfw npm ci
+        run: sfw npm ci --ignore-scripts
 
   console-check:
     name: Console silencioso (A39)
@@ -325,7 +328,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # O Chrome vem pré-instalado no runner (ubuntu-latest). O script usa
       # o Playwright (playwright-core, devDependency) com esse binário —
@@ -372,7 +375,7 @@ jobs:
         with:
           node-version: 24.24.0
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - name: Confirmar Chrome pré-instalado no runner
         run: |
