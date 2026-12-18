@@ -30,31 +30,32 @@ workflows:
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
         - 'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3'
         - 'SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f'
-    '.github/workflows/secret-scan.yml':
-        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
-        - 'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
-    '.github/workflows/zap.yml':
-        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
-        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
-        - 'zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25'
-        - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
-    '.github/workflows/scorecard.yml':
-        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
-        - 'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde'
-        - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
     '.github/workflows/pages.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
         - 'actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b'
         - 'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa'
         - 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e'
-    # uptime.yml não usa nenhuma Action de terceiros (só curl + gh CLI
-    # pré-instalados no runner) — a lista vazia é o registro de que o
-    # workflow foi considerado, não esquecido.
     '.github/workflows/pre-commit.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd'
+    '.github/workflows/release.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56'
+        - 'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8'
+    '.github/workflows/scorecard.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde'
+        - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+    '.github/workflows/secret-scan.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
     '.github/workflows/uptime.yml': []
+    '.github/workflows/zap.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25'
+        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
+        - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
 dependencies:
     'actions/checkout@11d5960a326750d5838078e36cf38b85af677262':
         ref: 'v4.4.0'
@@ -194,3 +195,20 @@ dependencies:
         commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
         owner_id: 44036562
         repo_id: 215566462
+    'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8':
+        ref: '4d101475d8b20a2381f78447822ac1eab6504dd8'
+        commit: 'sha1-4d101475d8b20a2381f78447822ac1eab6504dd8'
+        owner_id: 44036562
+        repo_id: 760702757
+        uses:
+            - 'actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d'
+    'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56':
+        ref: 'dfcb83b97731532d72be422cbc51ee64adb6fd56'
+        commit: 'sha1-dfcb83b97731532d72be422cbc51ee64adb6fd56'
+        owner_id: 16208487
+        repo_id: 399925381
+    'actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d':
+        ref: '508db95dd578ae2727ebd6217d5ba78e4fbda05d'
+        commit: 'sha1-508db95dd578ae2727ebd6217d5ba78e4fbda05d'
+        owner_id: 44036562
+        repo_id: 760701061
