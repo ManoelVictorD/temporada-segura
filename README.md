@@ -6,6 +6,10 @@ risco e contrato-modelo. Tudo local, gratuito e offline (PWA instalável).
 
 **Demo:** https://manoelvictord.github.io/temporada-segura/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## O problema
 
 Todo Réveillon a cena se repete: anúncio lindo, preço camarada, "dono" com
