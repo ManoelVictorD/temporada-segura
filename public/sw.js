@@ -12,7 +12,7 @@
 // Assets com hash continuam cache-first (imutáveis); offline, o index
 // cacheado responde. Registro com updateViaCache:'none' no main.js.
 
-const CACHE_NAME = 'temporada-segura-v2';
+const CACHE_NAME = 'temporada-segura-v3';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
 // nome e muda a cada build — ele é cacheado em runtime (ver o fetch
 // abaixo), nunca listado aqui. Listar um caminho que não existe no dist

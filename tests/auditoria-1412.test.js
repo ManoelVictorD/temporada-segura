@@ -57,14 +57,15 @@ function eventoFetch(url, mode = 'navigate') {
 }
 
 describe('service worker (A29)', () => {
-  it('cache versionado v2 e activate apaga o cache anterior', async () => {
-    expect(SW).toContain("const CACHE_NAME = 'temporada-segura-v2'");
+  it('cache versionado v3 e activate apaga o cache anterior', async () => {
+    expect(SW).toContain("const CACHE_NAME = 'temporada-segura-v3'");
     const { handlers, deleted } = carregarSw({ fetchImpl: async () => { throw new Error('x'); } });
     let pronto;
     handlers.activate({ waitUntil: (p) => { pronto = p; } });
     await pronto;
     expect(deleted).toContain('temporada-segura-v1');
-    expect(deleted).not.toContain('temporada-segura-v2');
+    expect(deleted).toContain('temporada-segura-v2');
+    expect(deleted).not.toContain('temporada-segura-v3');
   });
 
   it('index é network-first: shell novo vence o cache', async () => {

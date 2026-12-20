@@ -1,1 +1,89 @@
-{"background_color":"#F6F1FA","description":"Checklist anti-golpe de aluguel de temporada: fotos, endereço, CRECI, contrato e recebedor do Pix, com veredito de risco e contrato-modelo — tudo local.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/maskable-512.png","type":"image/png"}],"lang":"pt-BR","name":"Temporada Segura","orientation":"portrait","scope":"./","short_name":"Temporada Segura","start_url":"./","theme_color":"#351C4D"}
+{
+  "background_color": "#F6F1FA",
+  "description": "Checklist anti-golpe de aluguel de temporada: fotos, endereço, CRECI, contrato e recebedor do Pix, com veredito de risco e contrato-modelo, tudo local.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Temporada Segura",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Temporada Segura",
+  "start_url": "./",
+  "theme_color": "#351C4D",
+  "shortcuts": [
+    {
+      "name": "Nova verificação",
+      "short_name": "Verificar",
+      "description": "Começar uma nova verificação de anúncio",
+      "url": "./#/nova",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Histórico",
+      "short_name": "Histórico",
+      "description": "Ver as verificações já feitas",
+      "url": "./#/historico",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Guia do golpe",
+      "short_name": "Guia",
+      "description": "Entender como o golpe funciona",
+      "url": "./#/guia",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela inicial da verificação em computador"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela inicial da verificação em celular"
+    }
+  ]
+}
