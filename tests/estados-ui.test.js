@@ -27,3 +27,24 @@ describe("estados da UI — carregando, vazio e erro", () => {
     expect(main.toLowerCase()).toContain("não pague");
   });
 });
+
+// Regressao CLS AUD-04 2026-12-22 (mobile 390 CLS 0,146 FOOTER.rodape;
+// 768 CLS 0,099; 1440 CLS 0,057): a tela inicial so nascia no JS e o
+// skeleton pequeno no fluxo era trocado pela pagina inteira, empurrando
+// o rodape apos a primeira pintura. Correcao: tela inicial
+// pre-renderizada no HTML e skeleton fora do fluxo (pilula fixa).
+import { EXEMPLOS } from "../src/lib/exemplos.js";
+
+describe("cls-rodape-deslocado: inicio pre-renderizado, skeleton fora do fluxo", () => {
+  it("hero, passos e exemplos ja nascem no HTML", () => {
+    expect(html).toContain('<section class="hero">');
+    expect(html).toContain("Ela existe?");
+    expect(html).toContain("Veja o veredito funcionando");
+    for (const ex of EXEMPLOS) expect(html).toContain(ex.titulo);
+  });
+
+  it("skeleton depois do conteudo e fora do fluxo no CSS", () => {
+    expect(html.indexOf('class="hero"')).toBeLessThan(html.indexOf('id="estado-carregando"'));
+    expect(css).toContain(".estado-carregando { position: fixed;");
+  });
+});

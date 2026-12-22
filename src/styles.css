@@ -185,9 +185,13 @@ button,.botao{border-radius:16px}
 header{border-bottom:4px solid #0e7490}
 table{display:block;max-width:100%;overflow-x:auto}
 
-/* Estado carregando (A95): skeleton com altura reservada, sem layout
-   shift; removido pelo script assim que a interface monta. */
-.estado-carregando { display: grid; gap: 10px; padding: 18px; margin: 0 0 16px;
+/* Estado carregando (A95): skeleton FORA DO FLUXO (AUD-04 CLS
+   2026-12-22): pilula fixa sobre a tela inicial pre-renderizada,
+   sem empurrar o rodape; removido pelo script ao montar. */
+.estado-carregando { position: fixed; left: 4%; right: 4%; bottom: 2%; z-index: 30;
+  max-width: 92%;
+  display: grid; gap: 10px; padding: 18px; margin: 0 auto;
+  background: var(--cartao); box-shadow: var(--sombra);
   border: 1px solid rgba(127,127,127,.35); border-radius: 12px; }
 .estado-carregando p { margin: 0; font-weight: 600; }
 .estado-carregando .skeleton { height: 14px; border-radius: 7px;

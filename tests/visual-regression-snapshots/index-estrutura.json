@@ -5,7 +5,17 @@
     "estado-carregando",
     "toast"
   ],
-  "titulos": [],
+  "titulos": [
+    "1",
+    "3",
+    "3",
+    "3",
+    "3",
+    "2",
+    "3",
+    "3",
+    "3"
+  ],
   "titulo": "Temporada Segura — checklist anti-golpe de aluguel de temporada",
-  "h1": 0
+  "h1": 1
 }

@@ -70,3 +70,31 @@ Referências pertinentes a toda interface do grupo: style-dictionary/style-dicti
 Específico deste repo: sem mapa/editor/série: Turf/h3, excalidraw e lightweight-charts N/A por superfície inexistente nomeada.
 
 Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+mobile) sem padrão repetido, qa-visual/axe/console-zero no CI e suíte do repo.
+
+## 2026-12-22: AUD-04 CLS corrigido (auditoria especializada 05:30)
+
+Reprovacao: CLS acima de 0,1 servindo o snapshot local sem
+interceptacao: mobile 390 CLS 0,146, tablet 768 CLS 0,099 e desktop
+1440 CLS 0,057, sempre FOOTER.rodape. Causa: a tela inicial so
+nascia no JavaScript e o skeleton pequeno no fluxo era trocado pela
+pagina inteira, empurrando o rodape apos a primeira pintura.
+
+Correcao: tela inicial pre-renderizada no `index.html` identica a que
+o `src/main.js` monta (hero, passos e exemplos, a partir de
+`src/lib/exemplos.js`) e skeleton fora do fluxo, como pilula fixa
+removida ao montar. Funcionalidade, conteudo e acessibilidade
+mantidos; sem JS a tela inicial ja e legivel e os links funcionam.
+Snapshot estrutural visual atualizado para os titulos
+pre-renderizados.
+
+Evidencia: CLS local servido (Chromium headless, sem interceptacao)
+antes 320/390/768/1024/1440/1920 = 0,146 / 0,146 / 0,099 / 0,075 /
+0,057 / 0,032; depois = 0 em todas as seis larguras, overflowX 0,
+console sem erro e axe sem violacao critica ou seria em todas.
+Regressao nomeada `cls-rodape-deslocado` em
+`tests/estados-ui.test.js`; suite verde (114 testes), lint,
+design-lint, perf-budget e format-check verdes.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 acessibilidade e performance | PASSA apos correcao | CLS 0 nas larguras 320, 390, 768, 1024, 1440 e 1920 medido local servido em 2026-12-22, axe sem critica ou seria, regressao `cls-rodape-deslocado` na suite |
