@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
 | Acessibilidade | evidência | axe-core 4.14.1 real (0 critical/serious) na suite/job CI — onda 6 |
-| Visual/regressão | evidência | snapshot estrutural visual-regression versionado + teste — onda 6 (screenshot pixel segue GAP) |
+| Visual/regressão | evidência | regressão pixel a pixel no CI: job `qa-visual` (QA visual (axe + console zero + screenshot 3 viewports)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 8%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Performance | evidência | performance budget em bytes com teto ratchet no CI — onda 6 |
 | Carga | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: carga sustentada local com p95 e erro medidos sobre o artefato servido localmente |
 | Estresse | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: estresse além da carga esperada sem erro 5xx sobre o artefato servido localmente |
@@ -61,3 +61,7 @@ screenshot pixel, pentest, dispositivo e responsivo não são declarados.
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 12 (10 com teste novo executando no CI, 1 com evidência real já existente citada na linha, 1 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+## Conferência ESP-14 visual, 2026-12-22
+
+Conferência no remoto nesta data: o job `qa-visual` existe em `.github/workflows/ci.yml`, executa `node scripts/qa-visual.mjs` e compara screenshot com baseline PNG versionada (`tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`), com teto de diff de 8% e reprovação acima do teto. O check "QA visual (axe + console zero + screenshot 3 viewports)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
