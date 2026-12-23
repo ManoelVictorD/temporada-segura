@@ -52,3 +52,7 @@ Referências pertinentes a toda interface do grupo: style-dictionary/style-dicti
 Específico deste repo: sem mapa/editor/série: Turf/h3, excalidraw e lightweight-charts N/A por superfície inexistente nomeada.
 
 Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+mobile) sem padrão repetido, qa-visual/axe/console-zero no CI e suíte do repo.
+
+## ESP-20 Observabilidade e incidente: veredito 2026-12-23
+
+Reprovado e corrigido na mesma passada (frente RUNBOOK-A, 2026-12-23 16:30 -03): o `docs/RUNBOOK.md` era texto genérico idêntico entre repositórios (409 bytes, 4 itens), sem subida, saúde, comandos nem contatos do próprio serviço. Reescrito específico da stack real de `temporada-segura` (2933 bytes) com sintomas, diagnóstico com comandos reais do repositório, mitigação, rollback, escalação e contato, subida, verificação de saúde e limiares do SLO vigente. Veredito após correção: PASSA, pendente apenas a conferência de CI do commit desta passada.
