@@ -209,3 +209,36 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .veredito.nao-pague,
+  .veredito.alto-risco,
+  .veredito.cautela,
+  .veredito.pode-avancar,
+  .item.ok,
+  .item.alerta,
+  .selo-critico,
+  .erro {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .veredito.nao-pague { outline: 2px solid Highlight; border-style: dashed; }
+  .veredito.pode-avancar { outline: 1px solid Highlight; }
+  .veredito.cautela { border-style: dotted; }
+  .botao.perigo { border: 1px dashed ButtonText; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}
