@@ -61,7 +61,7 @@ export function gerarRelatorio(verificacao) {
   const sinais = sinaisAutomaticos(anuncio);
   const veredito = calcularVeredito(respostas, sinais);
   const linhas = [
-    'TEMPORADA SEGURA — RELATÓRIO DE VERIFICAÇÃO',
+    'TEMPORADA SEGURA, RELATÓRIO DE VERIFICAÇÃO',
     `Anúncio: ${anuncio.titulo || '(sem título)'}`,
     anuncio.cidade ? `Cidade/bairro: ${anuncio.cidade}` : null,
     anuncio.link ? `Link: ${anuncio.link}` : null,

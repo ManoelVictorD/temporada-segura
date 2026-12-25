@@ -10,9 +10,9 @@ export const EXEMPLOS = [
     titulo: 'Exemplo: o golpe clássico de Réveillon',
     descricao: 'Casa linda, metade do preço, "dono" com pressa e Pix para terceiro.',
     anuncio: {
-      titulo: 'Casa de praia com piscina — Réveillon',
+      titulo: 'Casa de praia com piscina, Réveillon',
       link: 'https://bit.ly/casa-praia-reveillon',
-      cidade: 'Ubatuba — SP',
+      cidade: 'Ubatuba, SP',
       precoAnunciado: '2800',
       precoReferencia: '7500',
       entrada: '2026-12-29',
@@ -43,7 +43,7 @@ export const EXEMPLOS = [
     anuncio: {
       titulo: 'Apartamento 2 quartos a 200 m da praia',
       link: 'https://www.zapimoveis.com.br/imovel/exemplo',
-      cidade: 'Florianópolis — SC',
+      cidade: 'Florianópolis, SC',
       precoAnunciado: '4200',
       precoReferencia: '4500',
       entrada: '2027-01-10',
@@ -73,7 +73,7 @@ export const EXEMPLOS = [
     anuncio: {
       titulo: 'Chalé na serra com lareira',
       link: '',
-      cidade: 'Campos do Jordão — SP',
+      cidade: 'Campos do Jordão, SP',
       precoAnunciado: '1900',
       precoReferencia: '2600',
       entrada: '2027-07-16',

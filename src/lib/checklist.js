@@ -49,7 +49,7 @@ export const GRUPOS = [
   {
     id: 'endereco',
     titulo: 'Endereço e imóvel',
-    resumo: 'Sem endereço exato não há contrato — e sem contrato não há sinal.',
+    resumo: 'Sem endereço exato não há contrato, e sem contrato não há sinal.',
     itens: [
       {
         id: 'endereco-completo',
@@ -75,7 +75,7 @@ export const GRUPOS = [
       {
         id: 'video-ao-vivo',
         titulo: 'Videochamada ao vivo de dentro do imóvel (ou visita)',
-        como: 'Chamada de vídeo ao vivo, com a pessoa mostrando a rua pela janela e um cômodo que você escolher na hora. Vídeo gravado não vale — pode ser do anúncio original.',
+        como: 'Chamada de vídeo ao vivo, com a pessoa mostrando a rua pela janela e um cômodo que você escolher na hora. Vídeo gravado não vale, pode ser do anúncio original.',
         peso: 3,
         critico: true,
       },
@@ -84,7 +84,7 @@ export const GRUPOS = [
   {
     id: 'identidade',
     titulo: 'Identidade e CRECI',
-    resumo: 'Você precisa saber com quem está contratando — nome, documento e registro.',
+    resumo: 'Você precisa saber com quem está contratando, nome, documento e registro.',
     itens: [
       {
         id: 'documento-locador',
@@ -96,7 +96,7 @@ export const GRUPOS = [
       {
         id: 'creci-conferido',
         titulo: 'CRECI conferido no site do conselho do estado (se for corretor)',
-        como: 'Corretor e imobiliária são obrigados a ter CRECI. Confira nome e número no site do CRECI do estado do imóvel — número inventado não aparece lá.',
+        como: 'Corretor e imobiliária são obrigados a ter CRECI. Confira nome e número no site do CRECI do estado do imóvel, número inventado não aparece lá.',
         peso: 2,
         critico: false,
       },
@@ -159,7 +159,7 @@ export const GRUPOS = [
       {
         id: 'dentro-plataforma',
         titulo: 'Pagamento dentro da plataforma (quando o anúncio é de plataforma)',
-        como: 'Se o anúncio está no Airbnb/Booking e o "dono" pede para fechar por fora "para economizar a taxa", você perde a garantia da plataforma — é exatamente o que o golpista quer.',
+        como: 'Se o anúncio está no Airbnb/Booking e o "dono" pede para fechar por fora "para economizar a taxa", você perde a garantia da plataforma, é exatamente o que o golpista quer.',
         peso: 2,
         critico: false,
       },
@@ -180,7 +180,7 @@ export const GRUPOS = [
       {
         id: 'preco-compativel',
         titulo: 'Preço compatível com imóveis parecidos na região e na data',
-        como: 'Compare com 3 anúncios semelhantes nas mesmas datas. Réveillon a preço de baixa temporada não existe — se existe, a casa não.',
+        como: 'Compare com 3 anúncios semelhantes nas mesmas datas. Réveillon a preço de baixa temporada não existe, se existe, a casa não.',
         peso: 3,
         critico: true,
       },
@@ -279,14 +279,14 @@ export function calcularVeredito(respostasBrutas, sinais = []) {
   const rotulos = {
     'nao-pague': 'Não pague',
     'alto-risco': 'Risco alto',
-    cautela: 'Cautela — falta verificar',
+    cautela: 'Cautela, falta verificar',
     'pode-avancar': 'Pode avançar',
   };
   const explicacoes = {
     'nao-pague': criticosAlerta.length > 0
-      ? `Item crítico em alerta: ${criticosAlerta.map((i) => i.titulo).join('; ')}. Isso é o padrão do golpe — não envie sinal nenhum.`
+      ? `Item crítico em alerta: ${criticosAlerta.map((i) => i.titulo).join('; ')}. Isso é o padrão do golpe, não envie sinal nenhum.`
       : 'O conjunto de sinais é o padrão do golpe de temporada. Não envie sinal nenhum.',
-    'alto-risco': 'Muitos sinais de alerta juntos. Só avance se cada alerta tiver explicação comprovada por documento — promessa na conversa não conta.',
+    'alto-risco': 'Muitos sinais de alerta juntos. Só avance se cada alerta tiver explicação comprovada por documento, promessa na conversa não conta.',
     cautela: criticosPendentes.length > 0
       ? `Ainda falta verificar item crítico: ${criticosPendentes.map((i) => i.titulo).join('; ')}. Sem isso, não há como liberar o sinal.`
       : 'Quase lá: termine as verificações pendentes antes de pagar qualquer valor.',

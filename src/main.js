@@ -73,7 +73,7 @@ function telaInicio() {
   const hero = h('section', { class: 'hero' },
     h('div', {},
       h('h1', {}, 'A casa é linda. O preço é ótimo. ', h('em', { text: 'Ela existe?' })),
-      h('p', { text: 'O golpe de aluguel de temporada é sempre o mesmo roteiro: anúncio copiado, preço camarada, "dono" com pressa e um sinal por Pix para alguém que não é o dono. Na chegada, a casa não existe — ou já tem outra família dentro.' }),
+      h('p', { text: 'O golpe de aluguel de temporada é sempre o mesmo roteiro: anúncio copiado, preço camarada, "dono" com pressa e um sinal por Pix para alguém que não é o dono. Na chegada, a casa não existe, ou já tem outra família dentro.' }),
       h('p', { text: 'O Temporada Segura transforma a verificação em checklist com veredito de risco: fotos, endereço, CRECI, contrato e recebedor do Pix, item a item, antes de qualquer dinheiro sair da sua conta. Tudo local, gratuito e offline.' }),
       h('div', { class: 'acoes' },
         h('a', { class: 'botao', href: '#/nova', text: 'Verificar um anúncio' }),
@@ -92,9 +92,9 @@ function telaInicio() {
   const passos = h('div', { class: 'grade' },
     ...[
       ['1', 'Cadastre o anúncio', 'Preço, datas, anunciante, chave Pix e quem o banco mostra como recebedor. Os sinais automáticos já cruzam esses dados.'],
-      ['2', 'Confira item a item', '21 verificações em 6 grupos, cada uma com o passo a passo de como conferir — busca reversa de foto, portaria, CRECI, videochamada ao vivo.'],
+      ['2', 'Confira item a item', '21 verificações em 6 grupos, cada uma com o passo a passo de como conferir, busca reversa de foto, portaria, CRECI, videochamada ao vivo.'],
       ['3', 'Receba o veredito', 'Risco de 0 a 100 com travas: item crítico em alerta é "não pague", sem meio-termo. Item crítico sem verificar nunca libera o sinal.'],
-      ['4', 'Assine antes de pagar', 'Contrato-modelo preenchido com os dados da negociação, pronto para baixar e assinar pelo gov.br — antes do sinal, nunca depois.'],
+      ['4', 'Assine antes de pagar', 'Contrato-modelo preenchido com os dados da negociação, pronto para baixar e assinar pelo gov.br, antes do sinal, nunca depois.'],
     ].map(([n, titulo, texto]) => h('article', { class: 'cartao' },
       h('div', { class: 'numero', text: n }),
       h('h3', { text: titulo }),
@@ -164,7 +164,7 @@ function telaNova() {
   const rascunho = {};
   const painel = h('section', { class: 'painel' },
     h('h2', { text: 'Nova verificação' }),
-    h('p', { text: 'Preencha o que você já sabe do anúncio. Pode deixar campo em branco e completar depois — o checklist fica salvo no seu aparelho.' }),
+    h('p', { text: 'Preencha o que você já sabe do anúncio. Pode deixar campo em branco e completar depois, o checklist fica salvo no seu aparelho.' }),
     formularioAnuncio(rascunho, (id, valor) => { rascunho[id] = valor; }),
     h('div', { class: 'acoes' },
       h('button', {
@@ -282,7 +282,7 @@ function telaVerificacao(id) {
       onclick: async () => {
         try {
           await navigator.clipboard.writeText(gerarRelatorio(v));
-          toast('Resumo copiado. Cole onde quiser — família, grupo da viagem...');
+          toast('Resumo copiado. Cole onde quiser, família, grupo da viagem...');
         } catch {
           toast('Não consegui copiar automaticamente. Baixe o relatório.');
         }
@@ -467,14 +467,14 @@ function telaHistorico() {
 
 function telaGuia() {
   const secoes = [
-    ['O roteiro do golpe', 'O golpista copia fotos e descrição de um anúncio legítimo (ou de um hotel), republica por metade do preço em rede social ou site de classificados, e atende pelo WhatsApp como se fosse o dono. Ele cria urgência ("outra família fechando"), recusa videochamada e endereço exato, e pede o sinal — ou o valor total — por Pix para um nome que não é o dele. Depois do pagamento, some. A vítima só descobre na chegada, com a mala na mão, em plena alta temporada.'],
+    ['O roteiro do golpe', 'O golpista copia fotos e descrição de um anúncio legítimo (ou de um hotel), republica por metade do preço em rede social ou site de classificados, e atende pelo WhatsApp como se fosse o dono. Ele cria urgência ("outra família fechando"), recusa videochamada e endereço exato, e pede o sinal, ou o valor total, por Pix para um nome que não é o dele. Depois do pagamento, some. A vítima só descobre na chegada, com a mala na mão, em plena alta temporada.'],
     ['Busca reversa de foto (2 minutos)', 'Salve as fotos do anúncio e pesquise no Google Lens (lens.google.com) ou no TinEye (tineye.com). Se a foto aparece em outra cidade, em site de hotel ou em anúncio com outro dono e outro preço, você achou a prova. Golpista não tem foto própria: ele só tem a foto roubada.'],
-    ['A prova que só o dono faz', 'Peça uma foto nova com um papel escrito com a data de hoje e o seu nome, e uma videochamada ao vivo de dentro do imóvel mostrando a rua pela janela. Quem é dono faz em minutos. Quem roubou o anúncio inventa desculpa — e desculpa, aqui, é resposta.'],
+    ['A prova que só o dono faz', 'Peça uma foto nova com um papel escrito com a data de hoje e o seu nome, e uma videochamada ao vivo de dentro do imóvel mostrando a rua pela janela. Quem é dono faz em minutos. Quem roubou o anúncio inventa desculpa, e desculpa, aqui, é resposta.'],
     ['CRECI: corretor tem registro', 'Corretor de imóveis e imobiliária são obrigados por lei a ter CRECI. Peça o número e confira nome e situação no site do CRECI do estado onde fica o imóvel. Número inventado não aparece na consulta; número de outro corretor aparece com outro nome.'],
-    ['O nome na tela do banco é a trava final', 'Antes de confirmar o Pix, o banco mostra o nome do recebedor. Esse nome tem que ser o do locador do contrato — não "primo", não "sócio", não empresa desconhecida. Simule o pagamento (sem confirmar) só para ler esse nome e compare no checklist. Divergiu? Não pague. Nenhuma explicação na conversa substitui esse nome.'],
-    ['Sinal parcial, contrato antes', 'O padrão legítimo: contrato assinado (gov.br assina de graça, com validade jurídica), sinal de 30% a 50%, restante na entrega das chaves, recibo de tudo. Exigência de 100% antecipado fora de plataforma com garantia não é "política da casa" — é o golpe se consumando.'],
+    ['O nome na tela do banco é a trava final', 'Antes de confirmar o Pix, o banco mostra o nome do recebedor. Esse nome tem que ser o do locador do contrato, não "primo", não "sócio", não empresa desconhecida. Simule o pagamento (sem confirmar) só para ler esse nome e compare no checklist. Divergiu? Não pague. Nenhuma explicação na conversa substitui esse nome.'],
+    ['Sinal parcial, contrato antes', 'O padrão legítimo: contrato assinado (gov.br assina de graça, com validade jurídica), sinal de 30% a 50%, restante na entrega das chaves, recibo de tudo. Exigência de 100% antecipado fora de plataforma com garantia não é "política da casa", é o golpe se consumando.'],
     ['Dentro da plataforma, sempre', 'Se o anúncio está numa plataforma com garantia de pagamento e o "dono" pede para fechar por fora "para economizar a taxa", ele está pedindo para você abrir mão da única proteção que tinha. É exatamente o que o golpista quer.'],
-    ['Se já pagou e era golpe', 'Avise o banco imediatamente e peça a abertura do Mecanismo Especial de Devolução (MED) do Pix — quanto antes, maior a chance de bloquear o valor. Faça boletim de ocorrência (pode ser online), guarde prints do anúncio, do perfil e da conversa, e denuncie o anúncio na plataforma onde ele estava.'],
+    ['Se já pagou e era golpe', 'Avise o banco imediatamente e peça a abertura do Mecanismo Especial de Devolução (MED) do Pix, quanto antes, maior a chance de bloquear o valor. Faça boletim de ocorrência (pode ser online), guarde prints do anúncio, do perfil e da conversa, e denuncie o anúncio na plataforma onde ele estava.'],
   ];
   app.replaceChildren(
     h('h1', { text: 'Guia anti-golpe de temporada' }),
@@ -493,11 +493,11 @@ function telaSobre() {
     h('h1', { text: 'Sobre o Temporada Segura' }),
     h('section', { class: 'painel' },
       h('h2', { text: 'O que ele faz' }),
-      h('p', { text: 'Checklist anti-golpe de aluguel de temporada: verificação de fotos, endereço, identidade e CRECI, contrato e recebedor do Pix, com veredito de risco e contrato-modelo. Nasceu para a cena que se repete todo Réveillon: anúncio lindo, preço camarada, sinal por Pix — e a casa não existe.' }),
+      h('p', { text: 'Checklist anti-golpe de aluguel de temporada: verificação de fotos, endereço, identidade e CRECI, contrato e recebedor do Pix, com veredito de risco e contrato-modelo. Nasceu para a cena que se repete todo Réveillon: anúncio lindo, preço camarada, sinal por Pix, e a casa não existe.' }),
       h('h2', { text: 'Privacidade' }),
       h('p', { text: 'Tudo roda no seu aparelho: sem conta, sem servidor, sem analytics, sem rastreador. As verificações ficam no armazenamento local do navegador e só saem daqui se você exportar o arquivo. Funciona offline depois da primeira visita (PWA instalável).' }),
       h('h2', { text: 'Limites honestos' }),
-      h('p', { text: 'O veredito organiza a sua verificação — ele não consulta CRECI, banco nem plataforma por você, e nenhum checklist torna um golpe impossível. Item confirmado é item que você conferiu; marque com honestidade. O contrato-modelo é um ponto de partida em linguagem clara e não substitui advogado em locação de valor alto.' }),
+      h('p', { text: 'O veredito organiza a sua verificação, ele não consulta CRECI, banco nem plataforma por você, e nenhum checklist torna um golpe impossível. Item confirmado é item que você conferiu; marque com honestidade. O contrato-modelo é um ponto de partida em linguagem clara e não substitui advogado em locação de valor alto.' }),
       h('h2', { text: 'Segurança do próprio app' }),
       h('p', { text: 'Código aberto (licença MIT), zero dependência de runtime, CSP restritiva, CI com varredura de segredos, análise estática, DAST e console silencioso verificado. O modelo de ameaças está no repositório (THREAT-MODEL.md).' }),
     ),
@@ -529,7 +529,7 @@ window.addEventListener('hashchange', navegar);
 // Selo de rede: honesto sobre o estado, sem escrever no console.
 function atualizarSelo() {
   const selo = document.getElementById('selo-rede');
-  if (selo) selo.textContent = navigator.onLine ? 'Offline pronto' : 'Você está offline — tudo funciona';
+  if (selo) selo.textContent = navigator.onLine ? 'Offline pronto' : 'Você está offline, tudo funciona';
 }
 window.addEventListener('online', atualizarSelo);
 window.addEventListener('offline', atualizarSelo);

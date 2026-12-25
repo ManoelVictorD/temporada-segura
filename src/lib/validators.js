@@ -79,7 +79,7 @@ export function analisarChavePix(valor) {
     return { tipo: 'telefone', valida: true, motivo: 'Chave telefone: tem que ser o mesmo número com quem você negocia.' };
   }
   if (d.length === 11 || d.length === 14) {
-    return { tipo: 'documento-invalido', valida: false, motivo: 'Parece CPF/CNPJ, mas os dígitos verificadores não fecham — sinal forte de golpe ou de erro de digitação.' };
+    return { tipo: 'documento-invalido', valida: false, motivo: 'Parece CPF/CNPJ, mas os dígitos verificadores não fecham, sinal forte de golpe ou de erro de digitação.' };
   }
   return { tipo: 'desconhecida', valida: false, motivo: 'Formato de chave Pix não reconhecido. Não pague até entender quem recebe.' };
 }
@@ -198,7 +198,7 @@ export function analisarPreco(anunciado, referencia) {
   const descontoPct = Math.round((1 - a / r) * 100);
   if (descontoPct >= 50) return { nivel: 'isca', descontoPct, motivo: `Preço ${descontoPct}% abaixo da referência. Desconto assim em alta temporada é isca, não oportunidade.` };
   if (descontoPct >= 30) return { nivel: 'suspeito', descontoPct, motivo: `Preço ${descontoPct}% abaixo da referência. Exige verificação redobrada antes de qualquer sinal.` };
-  if (descontoPct >= 15) return { nivel: 'atencao', descontoPct, motivo: `Preço ${descontoPct}% abaixo da referência. Pode ser promoção legítima — confirme o resto do checklist.` };
+  if (descontoPct >= 15) return { nivel: 'atencao', descontoPct, motivo: `Preço ${descontoPct}% abaixo da referência. Pode ser promoção legítima, confirme o resto do checklist.` };
   return { nivel: 'compativel', descontoPct, motivo: 'Preço compatível com a referência da região.' };
 }
 
@@ -218,7 +218,7 @@ export function analisarLink(valor) {
   }
   const host = url.hostname.toLowerCase();
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-    return { nivel: 'suspeito', host, motivo: 'Link com esquema diferente de http/https (ex.: javascript:, data:) — nunca abra um link assim de anúncio.' };
+    return { nivel: 'suspeito', host, motivo: 'Link com esquema diferente de http/https (ex.: javascript: data:), nunca abra um link assim de anúncio.' };
   }
   if (url.username || url.password) {
     // Disfarce clássico: "https://airbnb.com@evil.example" parece a
@@ -237,10 +237,10 @@ export function analisarLink(valor) {
   for (const marca of MARCAS) {
     const oficial = host === `${marca}.com` || host === `${marca}.com.br` || host.endsWith(`.${marca}.com`) || host.endsWith(`.${marca}.com.br`);
     if (host.includes(marca) && !oficial) {
-      return { nivel: 'suspeito', host, motivo: `O domínio cita "${marca}", mas não é o site oficial — padrão de página falsa para colher pagamento.` };
+      return { nivel: 'suspeito', host, motivo: `O domínio cita "${marca}", mas não é o site oficial, padrão de página falsa para colher pagamento.` };
     }
   }
-  return { nivel: 'ok', host, motivo: 'Domínio sem sinais óbvios de imitação. Isso não valida o anúncio — só o endereço.' };
+  return { nivel: 'ok', host, motivo: 'Domínio sem sinais óbvios de imitação. Isso não valida o anúncio, só o endereço.' };
 }
 
 // ---------- Período ----------
@@ -280,6 +280,6 @@ export function analisarPeriodo(entrada, saida) {
     altaTemporada,
     motivo: altaTemporada
       ? 'Alta temporada: é quando o golpe de temporada mais fatura. Preço baixo + pressa por sinal = pare.'
-      : 'Fora do pico clássico de alta temporada — o checklist continua valendo inteiro.',
+      : 'Fora do pico clássico de alta temporada, o checklist continua valendo inteiro.',
   };
 }

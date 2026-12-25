@@ -47,7 +47,7 @@ export function validarContrato(bruto) {
   const avisos = [];
   const docLocador = c.locadorDocumento.replace(/\D/g, '');
   if (docLocador && !cpfValido(docLocador) && !cnpjValido(docLocador)) {
-    avisos.push('O CPF/CNPJ do locador não fecha nos dígitos verificadores — confira antes de assinar.');
+    avisos.push('O CPF/CNPJ do locador não fecha nos dígitos verificadores, confira antes de assinar.');
   }
   const docLocatario = c.locatarioDocumento.replace(/\D/g, '');
   if (docLocatario && !cpfValido(docLocatario)) {
@@ -56,7 +56,7 @@ export function validarContrato(bruto) {
   const total = parseValor(c.valorTotal);
   const sinal = parseValor(c.valorSinal);
   if (total !== null && sinal !== null && sinal > total) {
-    avisos.push('O sinal é maior que o valor total — confira os valores.');
+    avisos.push('O sinal é maior que o valor total, confira os valores.');
   }
   if (total !== null && sinal !== null && total > 0 && sinal / total > 0.5) {
     avisos.push(`O sinal é ${Math.round((sinal / total) * 100)}% do total. Acima de 50% antecipado fora de plataforma é sinal de alerta.`);
