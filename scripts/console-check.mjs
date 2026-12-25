@@ -114,7 +114,7 @@ try {
         await page.waitForTimeout(500);
         await page.getByRole('link', { name: 'Histórico' }).first().click();
         await page.waitForTimeout(900);
-        const naLista = await page.getByText('Casa de praia com piscina — Réveillon').count();
+        const naLista = await page.getByText('Casa de praia com piscina, Réveillon').count();
         if (naLista === 0) {
           console.error('FALHOU: a verificação não apareceu no histórico.');
           process.exitCode = 2;
