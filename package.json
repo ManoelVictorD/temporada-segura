@@ -3,7 +3,7 @@
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
-    "jsdom": "^27.4.0",
+    "jsdom": "^31.3.0",
     "playwright-core": "^1.55.0",
     "typescript": "5.9.3",
     "vite": "^6.4.6",
